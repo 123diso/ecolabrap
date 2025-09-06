@@ -1,0 +1,116 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "name": "Ana Cliente",
+      "email": "ana@demo.com",
+      "password": "1234",
+      "role": "consumer"
+    },
+    {
+      "id": "2",
+      "name": "Tienda Central",
+      "email": "admin@tienda.com",
+      "password": "1234",
+      "role": "storeAdmin",
+      "storeId": 1
+    },
+    {
+      "id": "3",
+      "name": "Rafa Repartidor",
+      "email": "rafa@delivery.com",
+      "password": "1234",
+      "role": "courier"
+    }
+  ],
+  "stores": [
+    {
+      "id": "1",
+      "name": "Tienda Central",
+      "open": false,
+      "description": "Sucursal principal"
+    },
+    {
+      "id": "2",
+      "name": "Mini Market",
+      "open": false,
+      "description": "Pequeña tienda de barrio"
+    }
+  ],
+  "products": [
+    {
+      "id": "3",
+      "storeId": 2,
+      "name": "Leche",
+      "price": 1.8
+    },
+    {
+      "id": "b521",
+      "storeId": "1",
+      "name": "aa",
+      "price": 3
+    }
+  ],
+  "orders": [
+    {
+      "id": "5ec5",
+      "userId": "1",
+      "storeId": 1,
+      "items": [
+        {
+          "productId": "1",
+          "qty": 1
+        }
+      ],
+      "status": "cancelled",
+      "paymentMethod": "cash",
+      "address": "dd",
+      "courierId": null
+    },
+    {
+      "id": "17f0",
+      "userId": "1",
+      "storeId": 1,
+      "items": [
+        {
+          "productId": "2",
+          "qty": 1
+        }
+      ],
+      "status": "cancelled",
+      "paymentMethod": "card",
+      "address": "dd",
+      "courierId": null
+    },
+    {
+      "id": "0db9",
+      "userId": "1",
+      "storeId": 2,
+      "items": [
+        {
+          "productId": "3",
+          "qty": 1
+        }
+      ],
+      "status": "delivered",
+      "paymentMethod": "card",
+      "address": "dd",
+      "courierId": "3"
+    },
+    {
+      "id": "4c91",
+      "userId": "1",
+      "storeId": "1",
+      "items": [
+        {
+          "productId": "b521",
+          "qty": 1
+        }
+      ],
+      "status": "assigned",
+      "paymentMethod": "cash",
+      "address": "hh",
+      "courierId": "3"
+    }
+  ]
+}

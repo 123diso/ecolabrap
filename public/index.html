@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Demo multi-cliente (Web Components)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root { font-family: system-ui, sans-serif; }
+        body { margin: 20px; }
+        header { display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+        .hidden { display:none !important; }
+        .pill { padding:2px 8px; border-radius:999px; border:1px solid #ddd; font-size:12px; }
+        button { cursor:pointer; padding:8px 12px; border-radius:8px; border:1px solid #999; background:#f5f5f5; }
+        .spacer { flex:1; }
+    </style>
+    </head>
+    <body>
+    <header id="appHeader" class="hidden">
+        <strong>Demo de 3 Apps</strong>
+        <span id="whoami" class="pill"></span>
+        <span class="spacer"></span>
+        <button id="logoutBtn" title="Cerrar sesión">Salir</button>
+    </header>
+
+    
+    <auth-component></auth-component>
+    <consumer-app class="hidden"></consumer-app>
+    <store-admin-app class="hidden"></store-admin-app>
+    <courier-app class="hidden"></courier-app>
+
+
+    <script type="module">
+        import { state, bus, logout } from './src/shared.js';
+        import './src/login.js';
+        import './src/consumerapp.js';
+        import './src/storeadminapp.js';
+        import './src/courierapp.js';
+
+        const header = document.getElementById('appHeader');
+        const whoami = document.getElementById('whoami');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const $ = (s)=>document.querySelector(s);
+
+        function toggleViews(role){
+        $('auth-component')  .classList.toggle('hidden', !!role);
+        $('consumer-app')    .classList.toggle('hidden', role!=='consumer');
+        $('store-admin-app') .classList.toggle('hidden', role!=='storeAdmin');
+        $('courier-app')     .classList.toggle('hidden', role!=='courier');
+        header.classList.toggle('hidden', !role);
+        }
+
+        bus.addEventListener('auth:login', e => {
+        const u = e.detail;
+        whoami.textContent = `${u.name} (${u.role})`;
+        toggleViews(u.role);
+        });
+
+        bus.addEventListener('auth:logout', () => {
+        whoami.textContent = '';
+        toggleViews(null);
+        });
+
+        logoutBtn.addEventListener('click', logout);
+    </script>
+</body>
+</html>
+
+
